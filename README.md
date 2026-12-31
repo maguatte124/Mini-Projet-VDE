@@ -33,7 +33,36 @@ git clone -b api-flask https://github.com/maguatte124/Mini-Projet-VDE.git api-fl
 | [`sql/`](sql) | les couches Bronze, Silver et Gold dans PostgreSQL |
 | [`sql/requetes/`](sql/requetes) | charger l'exemple sans ETL, interroger les couches |
 
-## Démarrer
+## Démarrer sans Docker
+
+Il faut PostgreSQL (version 14 ou plus) et DBeaver, ou un autre client SQL. Tout se fait sur votre PC.
+
+1. Dans DBeaver, connecté à la base `postgres` avec un compte administrateur, exécutez ces commandes
+   une par une, avec votre propre mot de passe :
+
+   ```sql
+   CREATE ROLE nifi LOGIN PASSWORD 'changez-moi-nifi';
+   CREATE DATABASE raw;
+   ```
+
+2. Ouvrez une connexion à la base `raw`, puis exécutez en entier, dans cet ordre,
+   `sql/02_bronze.sql`, `sql/03_silver.sql` et `sql/04_gold.sql`. Sautez la ligne `\connect raw`, qui
+   ne sert qu'à `psql`.
+3. Remplissez Bronze :
+   - **avec votre ETL** : voir [`etl/`](etl), avec les réglages pour un NiFi installé sur le PC ;
+   - **ou avec le fichier d'exemple, sans ETL** : copiez `sources/seismes/exemple.geojson` dans un
+     dossier que PostgreSQL peut lire, par exemple `C:/Users/Public/`, remplacez le chemin
+     `/sources/seismes/exemple.geojson` dans `sql/requetes/charger_exemple_sans_etl.sql`, puis
+     exécutez ce script.
+4. Regardez le résultat avec `sql/requetes/analyses.sql`.
+
+L'API se lance avec Python : c'est le tutoriel 1 de la branche [`api-flask`](../../tree/api-flask).
+
+## Démarrer avec Docker (facultatif)
+
+Docker lance PostgreSQL et NiFi en une commande, sans les installer. Il demande plus de mémoire : si
+votre PC est limité, prenez le parcours sans Docker. Le code et les requêtes sont les mêmes.
+Arrêtez d'abord un PostgreSQL ou un NiFi déjà lancé, car ils occupent les mêmes ports.
 
 Il faut [Docker](https://docs.docker.com/get-docker/). Depuis le dossier `projet-etl` :
 
@@ -67,7 +96,7 @@ celle-ci soit lancée : voir la branche [`api-flask`](../../tree/api-flask).
 Sous Linux, NiFi écrit avec l'utilisateur 1000. Si `data/` ne vous appartient pas sous ce numéro :
 `sudo chown -R 1000:1000 data`.
 
-## Vérifier
+### Vérifier
 
 ```
 docker compose exec postgres psql -U postgres -d raw -f /requetes/analyses.sql
@@ -76,7 +105,7 @@ docker compose exec postgres psql -U postgres -d raw -f /requetes/analyses.sql
 Avec DBeaver : hôte `localhost`, port `5432`, base `raw`, utilisateur `postgres`, et le mot de passe
 de votre fichier `.env`.
 
-## Repartir de zéro
+### Repartir de zéro
 
 `docker compose down -v` efface la base et la configuration de NiFi. Les scripts de `sql/` ne
 s'exécutent qu'au tout premier démarrage : après les avoir modifiés, repartez de zéro.

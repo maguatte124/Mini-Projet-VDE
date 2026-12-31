@@ -60,11 +60,21 @@ la fin de chaque chargement, votre ETL peut mettre Silver et Gold à jour avec
 L'image date d'avant la création de Silver et Gold : ces couches sont maintenant dans
 [`../sql/`](../sql).
 
-### Avec un NiFi déjà installé
+### Avec un NiFi installé sur votre PC, sans Docker
 
 Les flux sont faits pour NiFi 2.13.
 
 1. Déposez un *Process Group* sur le canevas et importez `tous_les_flux.json`.
-2. Dans *Parameter Contexts* > `projet-seismes`, adaptez `base_url`, `base_pilote`, `api_url`,
-   `documents_dossier` et `rejets_dossier`, puis saisissez `base_mot_de_passe` et `api_cle`.
+2. Dans *Parameter Contexts* > `projet-seismes`, adaptez les valeurs. Si tout tourne sur votre PC,
+   sans Docker :
+
+   | Paramètre | Valeur |
+   |---|---|
+   | `base_url` | `jdbc:postgresql://localhost:5432/raw` |
+   | `base_utilisateur`, `base_mot_de_passe` | `nifi` et le mot de passe choisi à la création du compte |
+   | `base_pilote` | le chemin complet de `postgresql-42.7.15.jar` |
+   | `api_url` | `http://localhost:5000/api/seismes` |
+   | `api_cle` | la même clé que `API_CLE` dans l'API |
+   | `documents_dossier`, `rejets_dossier` | deux dossiers de votre PC |
+
 3. Activez les services de chaque groupe, puis démarrez les groupes.
