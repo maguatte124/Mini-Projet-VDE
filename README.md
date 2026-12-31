@@ -15,7 +15,7 @@ git clone -b api-flask https://github.com/maguatte124/Mini-Projet-VDE.git api-fl
 cd api-flask
 ```
 
-## Tutoriel 1 : lancer l'API avec Python
+## Tutoriel 1 : lancer l'API avec Python, sans Docker
 
 Le plus simple pour découvrir. Il faut Python 3.10 ou plus. Les données vont dans un petit fichier
 SQLite : aucune base à installer.
@@ -79,7 +79,22 @@ Relancez la même commande : `crees` passe à 0 et `mis_a_jour` à 2. Aucun doub
 
 `Ctrl + C` arrête l'API.
 
-## Tutoriel 2 : lancer l'API avec Docker et recevoir les données de l'ETL
+**5. Pour aller plus loin : PostgreSQL et l'ETL, toujours sans Docker**
+
+Créez une base `api` dans votre PostgreSQL (`CREATE DATABASE api;`), puis relancez l'étape 2 en
+changeant seulement les réglages. L'API crée ses tables toute seule.
+
+```powershell
+$env:DATABASE_URL = "postgresql+psycopg://postgres@localhost:5432/api"
+$env:PGPASSWORD = "votre-mot-de-passe-postgres"
+```
+
+Dans votre ETL, l'adresse d'envoi est `http://localhost:5000/api/seismes`, avec la même clé que
+`API_CLE`. Les séismes arrivent alors directement de Bronze.
+
+## Tutoriel 2 (facultatif) : tout lancer avec Docker
+
+Docker évite d'installer PostgreSQL et Python, mais demande plus de mémoire.
 
 L'API utilise cette fois PostgreSQL, et l'ETL de la branche `projet-etl` lui envoie de vrais séismes.
 Arrêtez d'abord l'API du tutoriel 1, qui occupe le même port.
