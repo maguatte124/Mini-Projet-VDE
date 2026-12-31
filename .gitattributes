@@ -1,0 +1,4 @@
+# Un script .sh avec des fins de ligne Windows ne s execute pas dans Docker.
+*.sh text eol=lf
+*.sql text eol=lf
+*.jar binary

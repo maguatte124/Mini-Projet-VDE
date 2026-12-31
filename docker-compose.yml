@@ -1,0 +1,32 @@
+name: mini-projet-vde-api
+
+services:
+  base_api:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: api
+      POSTGRES_DB: api
+      POSTGRES_PASSWORD: ${API_DB_PASSWORD:?copiez modele-env.txt vers .env}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U api -d api"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://api@base_api:5432/api
+      PGPASSWORD: ${API_DB_PASSWORD:?}
+      API_CLE: ${API_CLE:?}
+    ports: ["127.0.0.1:5000:5000"]
+    networks: [default, vde]
+    depends_on:
+      base_api: {condition: service_healthy}
+
+networks:
+  # Réseau partagé avec la branche projet-etl : docker network create vde
+  vde: {external: true}
+
+volumes:
+  pgdata:

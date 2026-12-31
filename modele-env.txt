@@ -1,0 +1,4 @@
+# Copiez ce fichier sous le nom .env, puis changez les valeurs.
+API_DB_PASSWORD=changez-moi-api
+# La même clé que dans le .env de la branche projet-etl.
+API_CLE=changez-moi-cle-api

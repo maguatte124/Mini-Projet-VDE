@@ -1,0 +1,6 @@
+[
+  {"identifiant": "demo1", "lieu": "Exemple, Alaska", "magnitude": 4.5, "categorie": "léger",
+   "profondeur_km": 10.0, "survenu_le": "2026-12-29T10:00:00+00:00"},
+  {"identifiant": "demo2", "lieu": "Exemple, Chile", "magnitude": 6.2, "categorie": "fort",
+   "profondeur_km": 35.5, "survenu_le": "2026-12-29T11:30:00+00:00"}
+]
