@@ -1,0 +1,49 @@
+name: mini-projet-vde
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copiez modele-env.txt vers .env}
+      NIFI_DB_PASSWORD: ${NIFI_DB_PASSWORD:?}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro   # exécuté au tout premier démarrage
+      - ./sql/requetes:/requetes:ro
+      - ./sources:/sources:ro                  # pour charger l'exemple sans ETL
+    healthcheck:
+      # -h 127.0.0.1 : ne répond qu'une fois les scripts d'initialisation terminés
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d raw"]
+      interval: 5s
+      retries: 20
+
+  # L'ETL de l'exemple. Avec un autre outil, retirez ce service et les volumes nifi_*.
+  nifi:
+    image: apache/nifi:2.13.0
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_UTILISATEUR:?}
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_MOT_DE_PASSE:?}
+    ports: ["127.0.0.1:8443:8443"]
+    volumes:
+      - ./data:/data
+      - ./etl/nifi/pilotes:/pilotes:ro
+      - nifi_conf:/opt/nifi/nifi-current/conf
+      - nifi_state:/opt/nifi/nifi-current/state
+      - nifi_flowfile:/opt/nifi/nifi-current/flowfile_repository
+      - nifi_content:/opt/nifi/nifi-current/content_repository
+      - nifi_provenance:/opt/nifi/nifi-current/provenance_repository
+    depends_on:
+      postgres: {condition: service_healthy}
+
+networks:
+  # Réseau partagé avec la branche api-flask, créé par : docker network create vde
+  default: {name: vde, external: true}
+
+volumes:
+  pgdata:
+  nifi_conf:
+  nifi_state:
+  nifi_flowfile:
+  nifi_content:
+  nifi_provenance:

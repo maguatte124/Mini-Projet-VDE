@@ -1,0 +1,8 @@
+# Copiez ce fichier sous le nom .env, puis changez les mots de passe.
+POSTGRES_PASSWORD=changez-moi-admin
+NIFI_DB_PASSWORD=changez-moi-nifi
+# La même clé que dans le .env de la branche api-flask.
+API_CLE=changez-moi-cle-api
+# NiFi exige au moins 12 caractères pour ce mot de passe.
+NIFI_UTILISATEUR=admin
+NIFI_MOT_DE_PASSE=changez-moi-123456

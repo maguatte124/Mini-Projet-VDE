@@ -1,0 +1,26 @@
+[
+  {
+    "code": "intensite-seisme",
+    "titre": "The Severity of an Earthquake",
+    "annee": 1997,
+    "url": "https://pubs.usgs.gov/unnumbered/70039541/report.pdf"
+  },
+  {
+    "code": "comprendre-seismes",
+    "titre": "Earthquakes",
+    "annee": 1991,
+    "url": "https://pubs.usgs.gov/gip/70039192/report.pdf"
+  },
+  {
+    "code": "cartes-secousses",
+    "titre": "Did You Feel It? Community-Made Earthquake Shaking Maps",
+    "annee": 2001,
+    "url": "https://pubs.usgs.gov/fs/fs030-01/fs030-01.pdf"
+  },
+  {
+    "code": "dix-articles-seismes",
+    "titre": "Earthquake Science Explained",
+    "annee": 2006,
+    "url": "https://pubs.usgs.gov/gip/2006/21/gip-21.pdf"
+  }
+]
